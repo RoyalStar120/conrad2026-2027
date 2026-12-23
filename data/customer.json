@@ -1,0 +1,85 @@
+{
+  "_note": "Fictional customer. All names, numbers and amounts are made up. 555-01xx phone numbers are reserved for fiction.",
+  "name": "Rose",
+  "age": 72,
+  "accountLabel": "Everyday Checking ••01",
+  "savedPhone": "(555) 010-0142",
+  "trustedContact": {
+    "name": "Maya",
+    "relation": "daughter",
+    "phone": "(555) 010-0177"
+  },
+  "knownPayees": [
+    "fernvale-power",
+    "maple-grocer",
+    "corner-pharmacy",
+    "city-water",
+    "st-anne-church",
+    "lakeside-phone"
+  ],
+  "history": [
+    {
+      "payeeId": "fernvale-power",
+      "payeeName": "Fernvale Power Co.",
+      "amount": 91,
+      "type": "bill",
+      "daysAgo": 31
+    },
+    {
+      "payeeId": "maple-grocer",
+      "payeeName": "Maple Street Grocer",
+      "amount": 112,
+      "type": "card",
+      "daysAgo": 26
+    },
+    {
+      "payeeId": "corner-pharmacy",
+      "payeeName": "Corner Pharmacy",
+      "amount": 45,
+      "type": "card",
+      "daysAgo": 22
+    },
+    {
+      "payeeId": "city-water",
+      "payeeName": "City Water Dept.",
+      "amount": 64,
+      "type": "bill",
+      "daysAgo": 20
+    },
+    {
+      "payeeId": "st-anne-church",
+      "payeeName": "St. Anne's Church",
+      "amount": 100,
+      "type": "ach",
+      "daysAgo": 17
+    },
+    {
+      "payeeId": "maple-grocer",
+      "payeeName": "Maple Street Grocer",
+      "amount": 138,
+      "type": "card",
+      "daysAgo": 12
+    },
+    {
+      "payeeId": "lakeside-phone",
+      "payeeName": "Lakeside Phone Co.",
+      "amount": 72,
+      "type": "bill",
+      "daysAgo": 9
+    },
+    {
+      "payeeId": "maple-grocer",
+      "payeeName": "Maple Street Grocer",
+      "amount": 121,
+      "type": "card",
+      "daysAgo": 5
+    },
+    {
+      "payeeId": "corner-pharmacy",
+      "payeeName": "Corner Pharmacy",
+      "amount": 210,
+      "type": "card",
+      "daysAgo": 2
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 1100" width="850" height="1100" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Scamdog: how a bank would integrate it (illustrative architecture, not built)</title>
+  <desc id="d">The customer's bank app sends risk signals and payment metadata across a data boundary to the Scamdog scoring service. Scamdog returns a score, reasons and a recommended action to the bank rules engine. The bank rules engine enforces hold, release or cancel, notifies the trusted contact inside the bank's signed-in app, receives the contact's answer as an input, and escalates to the bank's fraud team. Account numbers, balances, call audio and sign-in data never cross the boundary. The bank controls the money and the final decision.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1b2430"/></marker>
+  </defs>
+  <rect width="850" height="1100" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="30" y="58" font-size="26" font-weight="800" fill="#0b1736">How a bank would integrate Scamdog</text>
+  <text x="30" y="86" font-size="14" fill="#4a5466">Concept stage. The bank controls the money and the final decision.</text>
+  <rect x="590" y="36" width="230" height="44" rx="6" fill="#fff7e8" stroke="#7a4a00" stroke-width="1.5"/>
+  <text x="705" y="54" font-size="12" font-weight="800" fill="#7a4a00" text-anchor="middle" letter-spacing="1">ILLUSTRATIVE</text>
+  <text x="705" y="71" font-size="12" font-weight="800" fill="#7a4a00" text-anchor="middle" letter-spacing="1">ARCHITECTURE, NOT BUILT</text>
+
+  <!-- Bank zone -->
+  <rect x="30" y="118" width="520" height="580" rx="14" fill="#f5f6f9" stroke="#0b1736" stroke-width="2"/>
+  <text x="50" y="146" font-size="14" font-weight="800" fill="#0b1736" letter-spacing="1">THE BANK'S SYSTEMS</text>
+  <text x="50" y="164" font-size="12" fill="#4a5466">Controls the money and the final decision</text>
+
+  <!-- Customer's bank app -->
+  <rect x="60" y="182" width="250" height="88" rx="10" fill="#ffffff" stroke="#0b1736" stroke-width="1.5"/>
+  <text x="76" y="208" font-size="15" font-weight="700" fill="#1b2430">Customer's bank app</text>
+  <text x="76" y="230" font-size="12.5" fill="#4a5466">Scamdog is a feature inside it,</text>
+  <text x="76" y="248" font-size="12.5" fill="#4a5466">not a separate app</text>
+
+  <!-- Bank rules engine -->
+  <rect x="60" y="378" width="460" height="110" rx="10" fill="#0b1736"/>
+  <text x="80" y="408" font-size="16" font-weight="800" fill="#ffffff">Bank rules engine</text>
+  <text x="80" y="432" font-size="13" fill="#d7deef">The only part that can hold, release or cancel a payment.</text>
+  <text x="80" y="452" font-size="13" fill="#d7deef">Applies time limits. Makes the final decision.</text>
+  <rect x="384" y="392" width="122" height="24" rx="12" fill="#f2a541"/>
+  <text x="445" y="409" font-size="11" font-weight="800" fill="#0b1736" text-anchor="middle" letter-spacing=".5">BANK CONTROLS</text>
+
+  <!-- Trusted contact -->
+  <rect x="60" y="590" width="230" height="88" rx="10" fill="#ffffff" stroke="#0b1736" stroke-width="1.5"/>
+  <text x="76" y="616" font-size="15" font-weight="700" fill="#1b2430">Trusted contact</text>
+  <text x="76" y="638" font-size="12.5" fill="#4a5466">Notified inside the bank's</text>
+  <text x="76" y="656" font-size="12.5" fill="#4a5466">signed-in app, not by text link</text>
+
+  <!-- Fraud team -->
+  <rect x="320" y="590" width="200" height="88" rx="10" fill="#ffffff" stroke="#0b1736" stroke-width="1.5"/>
+  <text x="336" y="616" font-size="15" font-weight="700" fill="#1b2430">Bank fraud team</text>
+  <text x="336" y="638" font-size="12.5" fill="#4a5466">Reviews escalations and</text>
+  <text x="336" y="656" font-size="12.5" fill="#4a5466">large releases</text>
+
+  <!-- Data boundary -->
+  <line x1="575" y1="110" x2="575" y2="705" stroke="#a3214f" stroke-width="2.5" stroke-dasharray="9 7"/>
+  <text transform="translate(565 410) rotate(-90)" font-size="12" font-weight="800" fill="#a3214f" text-anchor="middle" letter-spacing="1.5">DATA BOUNDARY</text>
+
+  <!-- Scamdog service -->
+  <rect x="600" y="182" width="220" height="150" rx="10" fill="#ffffff" stroke="#a3214f" stroke-width="2"/>
+  <text x="616" y="208" font-size="15" font-weight="700" fill="#1b2430">Scamdog scoring service</text>
+  <text x="616" y="232" font-size="12.5" fill="#4a5466">Scores the payment,</text>
+  <text x="616" y="250" font-size="12.5" fill="#4a5466">explains each red flag,</text>
+  <text x="616" y="268" font-size="12.5" fill="#4a5466">recommends: allow, ask</text>
+  <text x="616" y="286" font-size="12.5" fill="#4a5466">one question, or pause.</text>
+  <text x="616" y="314" font-size="12.5" font-weight="700" fill="#9b3324">Cannot move or hold money.</text>
+
+  <!-- What crosses the boundary -->
+  <rect x="600" y="356" width="220" height="342" rx="10" fill="#fbf3f6" stroke="#e5c3d0" stroke-width="1"/>
+  <text x="616" y="382" font-size="13" font-weight="800" fill="#1d6b45">CROSSES THE BOUNDARY</text>
+  <text font-size="12.5" fill="#1b2430">
+    <tspan x="616" y="404" font-weight="700">Risk signals only:</tspan>
+    <tspan x="616" y="422">• New payee? (yes/no)</tspan>
+    <tspan x="616" y="440">• Amount vs. usual</tspan>
+    <tspan x="616" y="458">• Payment type</tspan>
+    <tspan x="616" y="476">• Pattern to this payee</tspan>
+    <tspan x="616" y="494">• On a call? (opt-in yes/no)</tspan>
+    <tspan x="616" y="518" font-weight="700">Payment metadata:</tspan>
+    <tspan x="616" y="536">amount, type, time,</tspan>
+    <tspan x="616" y="554">payee token</tspan>
+  </text>
+  <text x="616" y="586" font-size="13" font-weight="800" fill="#9b3324">NEVER CROSSES</text>
+  <text font-size="12.5" fill="#1b2430">
+    <tspan x="616" y="608">• Account numbers</tspan>
+    <tspan x="616" y="626">• Balances</tspan>
+    <tspan x="616" y="644">• Call audio or content</tspan>
+    <tspan x="616" y="662">• Passwords or sign-in data</tspan>
+    <tspan x="616" y="680">• Money</tspan>
+  </text>
+
+  <!-- Arrows -->
+  <!-- 1: app -> Scamdog -->
+  <line x1="310" y1="214" x2="596" y2="214" stroke="#1b2430" stroke-width="2" marker-end="url(#ah)"/>
+  <!-- 2: Scamdog -> rules engine -->
+  <polyline points="600,300 460,300 460,374" fill="none" stroke="#1b2430" stroke-width="2" marker-end="url(#ah)"/>
+  <!-- 3: rules engine -> app -->
+  <line x1="185" y1="378" x2="185" y2="274" stroke="#1b2430" stroke-width="2" marker-end="url(#ah)"/>
+  <!-- 4: rules engine -> contact -->
+  <line x1="120" y1="488" x2="120" y2="586" stroke="#1b2430" stroke-width="2" marker-end="url(#ah)"/>
+  <!-- 5: contact -> rules engine -->
+  <line x1="230" y1="590" x2="230" y2="492" stroke="#1b2430" stroke-width="2" marker-end="url(#ah)"/>
+  <!-- 6: rules engine -> fraud team -->
+  <line x1="420" y1="488" x2="420" y2="586" stroke="#1b2430" stroke-width="2" marker-end="url(#ah)"/>
+
+  <!-- Step badges -->
+  <g font-size="13" font-weight="800" text-anchor="middle">
+    <circle cx="450" cy="214" r="14" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="450" y="219" fill="#1b2430">1</text>
+    <circle cx="530" cy="300" r="14" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="530" y="305" fill="#1b2430">2</text>
+    <circle cx="185" cy="326" r="14" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="185" y="331" fill="#1b2430">3</text>
+    <circle cx="120" cy="537" r="14" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="120" y="542" fill="#1b2430">4</text>
+    <circle cx="230" cy="541" r="14" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="230" y="546" fill="#1b2430">5</text>
+    <circle cx="420" cy="537" r="14" fill="#ffffff" stroke="#1b2430" stroke-width="2"/><text x="420" y="542" fill="#1b2430">6</text>
+  </g>
+
+  <!-- Steps -->
+  <text x="30" y="742" font-size="15" font-weight="800" fill="#0b1736" letter-spacing="1">STEPS</text>
+  <g font-size="13" fill="#1b2430">
+    <text><tspan x="30" y="770" font-weight="800">1</tspan><tspan x="52" y="770">The customer starts a payment. The bank's app sends</tspan><tspan x="52" y="788">risk signals and payment metadata to Scamdog.</tspan></text>
+    <text><tspan x="30" y="818" font-weight="800">2</tspan><tspan x="52" y="818">Scamdog returns a score, plain-language reasons and</tspan><tspan x="52" y="836">a recommended action. It is a recommendation only.</tspan></text>
+    <text><tspan x="30" y="866" font-weight="800">3</tspan><tspan x="52" y="866">The bank rules engine enforces hold, release or cancel.</tspan><tspan x="52" y="884">The account holder alone cannot release a high-risk hold.</tspan></text>
+    <text><tspan x="440" y="770" font-weight="800">4</tspan><tspan x="462" y="770">For a hold, the trusted contact is notified inside</tspan><tspan x="462" y="788">the bank's signed-in app and must call the customer.</tspan></text>
+    <text><tspan x="440" y="818" font-weight="800">5</tspan><tspan x="462" y="818">The answer (yes, no, or couldn't reach) returns to</tspan><tspan x="462" y="836">the bank's rules as one input, never an override.</tspan></text>
+    <text><tspan x="440" y="866" font-weight="800">6</tspan><tspan x="462" y="866">A "no", or a hold that reaches its time limit, goes to</tspan><tspan x="462" y="884">the fraud team under the bank's own settings.</tspan></text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="30" y1="920" x2="820" y2="920" stroke="#d9dde6" stroke-width="1"/>
+  <text font-size="12" fill="#4a5466">
+    <tspan x="30" y="946">Illustrative architecture, not built. The Scamdog prototype simulates this flow in a browser with fictional people, payees, amounts and bank.</tspan>
+    <tspan x="30" y="966">Hold lengths and what happens when a hold's time runs out are bank settings and need legal review. Not legal advice.</tspan>
+    <tspan x="30" y="986">Scamdog · Conrad Challenge, Cyber-Technology &amp; Security · Student prototype, concept stage.</tspan>
+  </text>
+</svg>

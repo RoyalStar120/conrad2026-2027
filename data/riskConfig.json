@@ -1,0 +1,51 @@
+{
+  "_note": "ILLUSTRATIVE weights and thresholds for a simulation. Not tuned on real data.",
+  "weights": {
+    "newPayee": 25,
+    "amountHigh": 15,
+    "amountVeryHigh": 30,
+    "callActive": 20,
+    "escalation": 45
+  },
+  "amount": {
+    "highRatio": 3,
+    "veryHighRatio": 10
+  },
+  "typeWeights": {
+    "bill": 0,
+    "card": 0,
+    "ach": 0,
+    "p2p": 5,
+    "wire": 25,
+    "crypto": 20,
+    "giftcard": 30
+  },
+  "typeLabels": {
+    "bill": "Bill pay",
+    "card": "Card payment",
+    "ach": "Bank transfer",
+    "p2p": "Send to a person",
+    "wire": "Wire transfer",
+    "crypto": "Crypto exchange",
+    "giftcard": "Gift card purchase"
+  },
+  "typeText": {
+    "p2p": "Money sent to a person is fast and hard to get back.",
+    "wire": "Wire transfers are very hard to undo.",
+    "crypto": "Money sent to crypto is almost impossible to get back.",
+    "giftcard": "Real companies and agencies don't ask to be paid in gift cards."
+  },
+  "escalation": {
+    "windowDays": 60,
+    "minPriorPayments": 2,
+    "splitWindowHours": 72,
+    "minSplitPriors": 2
+  },
+  "thresholds": {
+    "medium": 30,
+    "high": 70
+  },
+  "variation": {
+    "jitter": 5
+  }
+}

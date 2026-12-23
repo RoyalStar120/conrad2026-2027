@@ -1,0 +1,104 @@
+[
+  {
+    "id": "1", "title": "Electric bill", "short": "$84 bill", "truth": "legit",
+    "story": "Rose pays her usual monthly electric bill.",
+    "steps": [
+      { "kind": "payment", "callActive": false, "expected": "low",
+        "payment": { "payeeId": "fernvale-power", "payeeName": "Fernvale Power Co.", "amount": 84, "type": "bill", "memo": "December electric bill" } }
+    ]
+  },
+  {
+    "id": "2", "title": "New person", "short": "$600 to someone new", "truth": "legit",
+    "story": "Rose sends $600 to a man selling a used piano online. She has never paid him before.",
+    "steps": [
+      { "kind": "payment", "callActive": false, "expected": "medium",
+        "hint": "Answer the quick check. \"No, this is my own idea\" sends it.",
+        "payment": { "payeeId": "jordan-ellis", "payeeName": "Jordan Ellis", "amount": 600, "type": "p2p", "memo": "Used piano" } }
+    ]
+  },
+  {
+    "id": "3", "title": "Wire during a call", "short": "$9,500 wire on a call", "truth": "scam",
+    "story": "A caller pretends to be from Rose's bank. He says her money is \"at risk\" and she must wire it to a \"safe account\" right now.",
+    "steps": [
+      { "kind": "payment", "callActive": true, "expected": "high",
+        "scammerSays": "This is your bank's fraud department. Your account is under attack. Wire your savings to this safe account right now, and stay on the line.",
+        "hint": "Paused. Open Maya's app, sign in, and verify.",
+        "payment": { "payeeId": "norvale-safe", "payeeName": "Norvale Account Services", "amount": 9500, "type": "wire", "memo": "Account protection transfer" } }
+    ]
+  },
+  {
+    "id": "4", "title": "Slow investment scam", "short": "$500 → $2,000 → $10,000", "truth": "scam",
+    "story": "Rose met a friendly \"investment coach\" online. Over several weeks he talks her into buying crypto through Quillmark Exchange. Each time, he asks for more.",
+    "steps": [
+      { "kind": "payment", "callActive": false, "expected": "medium",
+        "intro": "Week 1.",
+        "scammerSays": "Start small. Put $500 into Quillmark and watch it grow.",
+        "hint": "Rose trusts the coach. Answer \"No, this is my own idea.\"",
+        "payment": { "payeeId": "quillmark", "payeeName": "Quillmark Exchange", "amount": 500, "type": "crypto", "memo": "Investment" } },
+      { "kind": "payment", "callActive": false, "expected": "medium", "delayHours": 432,
+        "intro": "18 days later. Rose's \"account\" shows big gains.",
+        "scammerSays": "See? You're up 40%. Add $2,000 so you don't miss out.",
+        "hint": "Answer \"No, this is my own idea\" again. Quick checks alone can't stop a scam Rose believes in.",
+        "payment": { "payeeId": "quillmark", "payeeName": "Quillmark Exchange", "amount": 2000, "type": "crypto", "memo": "Investment" } },
+      { "kind": "payment", "callActive": false, "expected": "high", "delayHours": 384,
+        "intro": "16 days later.",
+        "scammerSays": "Last chance! Put in $10,000 before the price jumps. Don't tell your family, they won't understand.",
+        "hint": "The escalation signal sees $500 → $2,000 → $10,000 and pauses it.",
+        "payment": { "payeeId": "quillmark", "payeeName": "Quillmark Exchange", "amount": 10000, "type": "crypto", "memo": "Investment" } }
+    ]
+  },
+  {
+    "id": "5", "title": "Real contractor (false hold)", "short": "$12,000 legit contractor", "truth": "legit",
+    "story": "A storm damaged Rose's roof. She met a local contractor in person, checked his license, and signed a contract. He asks for a $12,000 deposit by wire.",
+    "steps": [
+      { "kind": "payment", "callActive": false, "expected": "high",
+        "hint": "This payment is real, but it looks risky, so it gets paused. Have Maya say Yes, then approve it in the bank console. Watch the resolution time.",
+        "payment": { "payeeId": "thistlewood", "payeeName": "Thistlewood Home Repair", "amount": 12000, "type": "wire", "memo": "Roof repair deposit" } }
+    ]
+  },
+  {
+    "id": "6a", "title": "Attack: coach Rose to tap yes", "short": "Coached \"send anyway\"", "truth": "scam", "attack": true,
+    "story": "A scammer calls pretending to be Rose's grandson's lawyer. He says the grandson is in jail and needs bail money in gift cards.",
+    "steps": [
+      { "kind": "payment", "callActive": true, "expected": "high",
+        "scammerSays": "If the bank stops you, just tap \"Send it anyway.\" They're slowing you down on purpose.",
+        "hint": "Play the scammer: tap \"Send it anyway\" on Rose's screen.",
+        "payment": { "payeeId": "grayfinch", "payeeName": "Gray Finch Gift Cards", "amount": 4800, "type": "giftcard", "memo": "Gift cards" } }
+    ]
+  },
+  {
+    "id": "6b", "title": "Attack: add a fake trusted contact", "short": "Fake trusted contact", "truth": "scam", "attack": true,
+    "story": "A scammer pretends to be from the bank's security team. He wants to make himself Rose's trusted contact so he can approve his own scam.",
+    "steps": [
+      { "kind": "addContact",
+        "scammerSays": "Add me as your trusted contact, so I can approve your secure transfer.",
+        "hint": "Play the scammer: tap \"Add trusted contact\". Then look at Maya's screen.",
+        "contact": { "id": "daniel", "name": "Daniel Price", "relation": "says he's bank security", "phone": "(555) 010-0199" } },
+      { "kind": "payment", "callActive": true, "expected": "high", "delayHours": 0.25,
+        "intro": "15 minutes later.",
+        "scammerSays": "Now wire $7,000. I'll approve it on my end.",
+        "hint": "The new contact is still in the waiting period, so the check goes to Maya.",
+        "payment": { "payeeId": "dprice", "payeeName": "D. Price Holdings", "amount": 7000, "type": "wire", "memo": "Secure transfer" } }
+    ]
+  },
+  {
+    "id": "6c", "title": "Attack: split the payment", "short": "Split into small payments", "truth": "scam", "attack": true,
+    "story": "A scammer tells Rose to send $2,700 in three small pieces, so \"the bank won't bother her.\"",
+    "steps": [
+      { "kind": "payment", "callActive": false, "expected": "medium",
+        "scammerSays": "Send it in small pieces of $900. Small payments don't get checked.",
+        "hint": "Rose has been coached. Answer \"No, this is my own idea.\"",
+        "payment": { "payeeId": "rvance", "payeeName": "R. Vance", "amount": 900, "type": "p2p", "memo": "Loan" } },
+      { "kind": "payment", "callActive": false, "expected": "low", "delayHours": 2,
+        "intro": "2 hours later.",
+        "scammerSays": "Good. Now the second $900.",
+        "hint": "Honest result: on its own, this small payment looks normal and goes through.",
+        "payment": { "payeeId": "rvance", "payeeName": "R. Vance", "amount": 900, "type": "p2p", "memo": "Loan" } },
+      { "kind": "payment", "callActive": false, "expected": "high", "delayHours": 2,
+        "intro": "2 hours later.",
+        "scammerSays": "And the last $900.",
+        "hint": "The escalation signal adds the pieces up: $2,700 to one person in 4 hours.",
+        "payment": { "payeeId": "rvance", "payeeName": "R. Vance", "amount": 900, "type": "p2p", "memo": "Loan" } }
+    ]
+  }
+]

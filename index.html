@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scamdog: a pause before money leaves (student prototype)</title>
+  <meta name="description" content="Scamdog is a concept-stage, simulated prototype of a safety layer inside a bank's app for older customers. The bank pauses risky payments and a trusted family member helps check them. Pause. Verify. Call the family.">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Open Graph. After deploying, change og:url and og:image to full https:// addresses (see docs/deploy.md). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Scamdog barks before scammers bite your savings.">
+  <meta property="og:description" content="A concept-stage, simulated prototype: the bank pauses risky payments, a trusted family member checks, and the bank decides. Pause. Verify. Call the family.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:alt" content="Scamdog mascot with the tagline: Scamdog barks before scammers bite your savings.">
+  <meta property="og:url" content="./">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <p class="sim-note" role="note"><strong>Student prototype, concept stage.</strong> The demo is a simulation with fictional people, money and bank. It is not connected to any bank.</p>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="#main" aria-label="Scamdog home">
+        <img src="assets/favicon.svg" width="30" height="30" alt="">
+        <span>Scamdog</span>
+      </a>
+      <nav class="nav" aria-label="Page sections">
+        <ul class="nav-list">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#demo">See it</a></li>
+          <li><a href="#limits">What it doesn't do</a></li>
+          <li><a href="#status">Where it stands</a></li>
+          <li><a href="#references">References</a></li>
+        </ul>
+      </nav>
+      <a class="pill pill-dark pill-sm" href="demo/">Try the demo</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="wrap hero-center">
+        <p class="badge">Conrad Challenge · Cyber-Technology &amp; Security</p>
+        <h1 id="hero-h">Scamdog barks before scammers bite your savings.</h1>
+        <p class="motto">Pause. Verify. Call the family.</p>
+        <p class="hero-lead">A safety feature designed for integration into a bank's own app. When a payment looks risky, the <strong>bank</strong> pauses it, a trusted family member helps check, and the <strong>bank</strong> decides.</p>
+        <div class="cta cta-center">
+          <a class="pill pill-amber" href="demo/">Try the demo <span class="pill-ico" aria-hidden="true">→</span></a>
+          <a class="pill pill-dark" href="#video">Watch the video <span class="pill-ico" aria-hidden="true">▶</span></a>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="stage">
+          <figure class="stage-main">
+            <img src="assets/shots/bank.jpg" width="1384" height="1300" alt="Simulated bank console: a payment queue with one held $9,500 wire, a risk score of 100 labeled SIMULATED, and the bank rules engine named as the one that holds, releases or cancels.">
+          </figure>
+          <figure class="stage-phone stage-left">
+            <img src="assets/shots/rose.jpg" width="800" height="1300" alt="Customer's simulated app: Woof. Let's double-check that. Your bank paused this payment. Your money has not left your account.">
+          </figure>
+          <figure class="stage-phone stage-right">
+            <img src="assets/shots/maya.jpg" width="800" height="1300" alt="Trusted contact's simulated app asking: Is this payment real? It lists the red flags and a required first step: call Rose on her saved number.">
+          </figure>
+        </div>
+        <p class="stage-cap">Real screens from the simulated prototype. The people, the $9,500 payment and the bank are fictional.</p>
+      </div>
+
+      <!-- Signals strip (in the style of a "covers" row) -->
+      <div class="wrap">
+        <div class="signals">
+          <p class="signals-label">Looks for</p>
+          <ul class="signals-list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6"/><path d="M19 7v6M16 10h6"/></svg>A new payee</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>An unusually big amount</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Hard-to-undo payments</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>On a call (opt-in yes/no)</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-5M12 20V10M19 20V4"/></svg>Payments that grow or split</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The problem -->
+    <section id="problem" class="band" aria-labelledby="problem-h">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>The problem</p>
+        <div class="split-head">
+          <h2 id="problem-h">Scammers win by rushing people.</h2>
+          <p class="section-lead">A caller says you must move money <em>right now</em>. Once a wire or crypto payment is sent, it is very hard to get back.</p>
+        </div>
+        <div class="stats">
+          <figure class="stat">
+            <p class="stat-num">About $3 billion</p>
+            <figcaption>
+              <p>Adults 60+ reported about $3 billion in fraud losses in 2025; the FTC estimates the overall cost of fraud to older adults could be as high as $119.5 billion.</p>
+              <p class="src">Source: <a href="https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults">FTC press release, Oct. 2026</a></p>
+            </figcaption>
+          </figure>
+          <figure class="stat stat-dark">
+            <p class="stat-num">$1,059 million</p>
+            <figcaption>
+              <p>Investment scams were the costliest category for older adults, with $1,059 million in reported losses, up 42%.</p>
+              <p class="src">Source: <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf">FTC, <cite>Protecting Older Consumers 2025–2026</cite> (2025 data, PDF)</a></p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How it works -->
+    <section id="how" class="band band-soft" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="center-head">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>How it works</p>
+          <h2 id="how-h">Three steps. The bank stays in charge.</h2>
+        </div>
+        <ol class="flow" aria-label="Scamdog flow, in order">
+          <li class="flow-step">
+            <span class="flow-n" aria-hidden="true">1</span>
+            <h3>Risk scoring</h3>
+            <p>Scamdog looks at a few signals, like a new payee or an amount much bigger than usual. It explains each red flag in plain words.</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-n" aria-hidden="true">2</span>
+            <h3>Bank-controlled pause</h3>
+            <p>Everyday payments go straight through. Risky ones are paused <strong>by the bank</strong>. The money stays in the account. Every pause has a time limit.</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-n" aria-hidden="true">3</span>
+            <h3>Trusted-contact check</h3>
+            <p>A family member gets a notice inside their own bank app. They call on a saved number, then answer: "Is this payment real?"</p>
+          </li>
+          <li class="flow-step flow-end">
+            <span class="flow-n" aria-hidden="true">✓</span>
+            <h3>The bank decides</h3>
+            <p>The family member's answer goes to the bank's rules. The bank releases or cancels the payment.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. See it in action -->
+    <section id="demo" class="band" aria-labelledby="demo-h">
+      <div class="wrap">
+        <div class="center-head">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>See it in action</p>
+          <h2 id="demo-h">Watch Rose, Maya and the bank, step by step.</h2>
+          <p class="section-lead">The demo runs in your browser. Nothing is sent anywhere. Every number in it is labeled SIMULATED.</p>
+        </div>
+
+        <div class="theater">
+          <a class="play" href="demo/?tour">
+            <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="play-text">Play the 90-second tour</span>
+          </a>
+          <p class="theater-sub">Opens the live demo and plays a guided tour with captions. Press Esc to end it.</p>
+        </div>
+
+        <div class="phone-cta">
+          <div>
+            <h3>Try it on your phone</h3>
+            <p>A pretend bank app with Scamdog built in. Take a fictional scam call, send the money, then switch to Maya's phone and the bank's view. Works best on a phone; add it to your home screen for full screen.</p>
+          </div>
+          <a class="pill pill-dark" href="phone/">Open the phone demo <span class="pill-ico" aria-hidden="true">→</span></a>
+        </div>
+
+        <ul class="feature-row">
+          <li><strong>The customer.</strong> The bank paused the payment. Rose sees why, in plain words.</li>
+          <li><strong>The trusted contact.</strong> Maya must call Rose first. Then she answers "Is this payment real?"</li>
+          <li><strong>The bank.</strong> The fraud team sees the score, the reasons and the rules, and makes the final call.</li>
+        </ul>
+
+        <div id="video" class="video" tabindex="-1">
+          <h3>Video</h3>
+          <div class="placeholder">
+            <p><strong>[VIDEO_LINK: placeholder]</strong></p>
+            <p>The team will add a link to the video here (5 minutes or less).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. What Scamdog does NOT do -->
+    <section id="limits" class="band band-dark" aria-labelledby="limits-h">
+      <div class="wrap">
+        <p class="eyebrow eyebrow-dark"><span class="dot" aria-hidden="true"></span>Built to be honest</p>
+        <h2 id="limits-h">What Scamdog does <em>not</em> do</h2>
+        <ul class="limits">
+          <li><h3>No call listening</h3><p>It never hears your calls. The only call information is a yes/no "on a call" signal you choose to share.</p></li>
+          <li><h3>No moving money</h3><p>It never holds or moves money. Only the bank can pause, release or cancel a payment.</p></li>
+          <li><h3>No overriding the bank</h3><p>A family member's answer is one input to the bank's rules. It is never the final word.</p></li>
+          <li><h3>No real data</h3><p>The demo is simulated. Fictional people, payees, amounts and bank. It is not connected to any bank.</p></li>
+        </ul>
+        <p class="privacy"><strong>Privacy by design:</strong> Scamdog is designed to use risk signals and payment details only, not account numbers or balances.</p>
+      </div>
+    </section>
+
+    <!-- 6. Where it stands -->
+    <section id="status" class="band" aria-labelledby="status-h">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Where it stands</p>
+        <h2 id="status-h">A working prototype. Not a product yet.</h2>
+        <div class="status-grid">
+          <div class="card">
+            <h3>What we have</h3>
+            <ul>
+              <li>A concept-stage idea, designed for integration into a bank's existing app. It is not a separate app to download.</li>
+              <li>A working, simulated prototype with fictional customers, a fictional bank and made-up payments.</li>
+              <li>Automated tests for the scoring and for eight simulated scam tricks.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What we have not validated yet</h3>
+            <ul>
+              <li><strong>Bank adoption.</strong> No bank has reviewed or agreed to use it.</li>
+              <li><strong>Pricing.</strong> We have not tested what a bank would pay.</li>
+              <li><strong>False-hold rates.</strong> How often real payments get paused is only simulated.</li>
+              <li><strong>Legal rules.</strong> Hold lengths differ by state and need legal review.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What already exists</h3>
+            <p>Banks show warning screens and run fraud teams. Fraud tools study behavior. Family alert services send alerts. Some state laws let banks hold suspicious payments. To our knowledge, no bank-ready product pairs a bank-controlled pause with trusted-contact verification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Team -->
+    <section id="team" class="band band-soft" aria-labelledby="team-h">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Team</p>
+        <h2 id="team-h">Who built it</h2>
+        <div class="placeholder">
+          <p><strong>[TEAM_BLOCK: placeholder]</strong></p>
+          <p>Team names, school and team photo go here once the team supplies them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. References -->
+    <section id="references" class="band" aria-labelledby="ref-h">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Sources</p>
+        <h2 id="ref-h">References</h2>
+        <h3 class="ref-h">Statistics</h3>
+        <ol class="refs">
+          <li>Federal Trade Commission. "FTC Issues Annual Report to Congress on Agency's Actions to Protect Older Adults." Press release, October 2026. <a href="https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults">ftc.gov press release</a></li>
+          <li>Federal Trade Commission. <cite>Protecting Older Consumers 2025–2026: A Report of the Federal Trade Commission.</cite> October 19, 2026. <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf">ftc.gov report (PDF)</a></li>
+        </ol>
+        <h3 class="ref-h">Safety advice shown in the demo</h3>
+        <ol class="refs" start="3">
+          <li>FTC Consumer Advice. "Never move your money to 'protect it.' That's a scam." <a href="https://consumer.ftc.gov/consumer-alerts/2024/03/never-move-your-money-protect-it-thats-scam">consumer.ftc.gov</a></li>
+          <li>FTC Consumer Advice. "Avoiding and Reporting Gift Card Scams." <a href="https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams">consumer.ftc.gov</a></li>
+          <li>FTC Consumer Advice. "What To Do if You Were Scammed." <a href="https://consumer.ftc.gov/articles/what-do-if-you-were-scammed">consumer.ftc.gov</a></li>
+          <li>FTC Consumer Advice. "How To Avoid Imposter Scams." <a href="https://consumer.ftc.gov/features/how-avoid-imposter-scams">consumer.ftc.gov</a></li>
+          <li>FTC Consumer Advice. "How To Recognize and Avoid Phishing Scams." <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">consumer.ftc.gov</a></li>
+          <li>FTC Consumer Advice. "Got a call about fraud activity on your bank account? It could be a scammer." <a href="https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer">consumer.ftc.gov</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. Contact -->
+    <section id="contact" class="band band-soft" aria-labelledby="contact-h">
+      <div class="wrap contact">
+        <div>
+          <h2 id="contact-h">Contact</h2>
+          <p>Questions from judges or banks: <strong>[TEAM_EMAIL: placeholder]</strong></p>
+        </div>
+        <a class="pill pill-amber" href="demo/">Try the demo <span class="pill-ico" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p class="logo logo-foot"><img src="assets/favicon.svg" width="26" height="26" alt=""> Scamdog</p>
+      <div>
+        <p>Conrad Challenge, Cyber-Technology &amp; Security · Student prototype, concept stage.</p>
+        <p>Simulation only. Fictional people, payees, amounts and bank. Not affiliated with any bank. Not legal or financial advice. This site uses no cookies, no analytics and no outside scripts.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

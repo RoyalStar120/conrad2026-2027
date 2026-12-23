@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scamdog: simulated prototype</title>
+  <meta name="description" content="Scamdog is a simulated safety layer inside a bank app for older customers. Pause. Verify. Call the family.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../src/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the demo</a>
+  <div class="sim-banner" role="note">
+    <strong>SIMULATION.</strong> Fictional people, payees and amounts. Not connected to any bank.
+    Scamdog never listens to calls and never moves money.
+  </div>
+  <nav id="modes" class="modes" aria-label="Sections"></nav>
+  <div id="main" tabindex="-1">
+    <div id="demo-area">
+      <header id="director" class="director" aria-label="Demo director panel"></header>
+      <nav id="tabs" class="tabs" aria-label="Choose a view"></nav>
+      <main id="stage" class="stage" data-tab="rose">
+        <section id="view-rose" class="panel panel-phone" aria-labelledby="h-rose"></section>
+        <section id="view-maya" class="panel panel-phone" aria-labelledby="h-maya"></section>
+        <section id="view-bank" class="panel panel-bank" aria-labelledby="h-bank"></section>
+      </main>
+    </div>
+    <div id="feature" class="feature-area" hidden></div>
+  </div>
+  <footer class="footer">
+    <p><strong>Privacy:</strong> Scamdog stores risk signals and payment metadata only. It does not store account numbers or balances.</p>
+    <p class="motto">Pause. Verify. Call the family.</p>
+  </footer>
+  <div id="caption" class="caption" hidden>
+    <div class="caption-inner">
+      <span id="caption-step" class="caption-step"></span>
+      <p id="caption-text" aria-live="polite"></p>
+      <button id="caption-stop" class="btn btn-ghost-dark">Stop (Esc)</button>
+    </div>
+    <div class="caption-track"><div id="caption-bar" class="caption-bar"></div></div>
+  </div>
+  <div id="announcer" class="sr-only" aria-live="polite" role="status"></div>
+  <script type="module" src="../src/main.js"></script>
+</body>
+</html>

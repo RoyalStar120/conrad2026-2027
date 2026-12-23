@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scamdog: judge handout</title>
+<style>
+  @page { size: letter; margin: 0.5in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1b2430; font-size: 10.5pt; line-height: 1.38; width: 7.5in; }
+  h1 { font-size: 22pt; margin: 0; color: #0b1736; letter-spacing: -.01em; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .06em; color: #0b1736; margin: 0 0 .35em; }
+  p { margin: 0 0 .4em; }
+  ul { margin: 0; padding-left: 1.1em; }
+  li { margin: .12em 0; }
+  a { color: #1f4fbf; }
+  .head { display: flex; align-items: center; gap: .18in; border-bottom: 2px solid #0b1736; padding-bottom: .12in; margin-bottom: .13in; }
+  .motto { font-weight: 700; color: #a3214f; font-size: 12pt; margin: .05em 0 0; }
+  .meta { font-size: 9pt; color: #4a5466; margin: .1em 0 0; }
+  .sim { margin-left: auto; align-self: flex-start; border: 1.5px solid #7a4a00; color: #7a4a00; font-weight: 800; font-size: 8.5pt; letter-spacing: .08em; padding: .25em .6em; border-radius: 4px; text-align: center; }
+  section { margin-bottom: .13in; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: .15in; }
+  .stat { border: 1px solid #d9dde6; border-radius: 8px; padding: .1in .14in; }
+  .num { font-size: 17pt; font-weight: 800; color: #a3214f; margin: 0; }
+  .src { font-size: 8pt; color: #4a5466; margin: .25em 0 0; overflow-wrap: anywhere; }
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; gap: 0; list-style: none; padding: 0; margin: 0; }
+  .flow li { border: 1.5px solid #0b1736; border-radius: 8px; padding: .08in .1in; margin: 0; }
+  .flow li.arrow { border: 0; display: flex; align-items: center; padding: 0 .05in; font-size: 14pt; color: #4a5466; }
+  .flow li.end { background: #0b1736; color: #fff; }
+  .flow b { display: block; font-size: 10.5pt; }
+  .flow span { font-size: 9pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: .2in; }
+  .box { border: 1px solid #d9dde6; border-radius: 8px; padding: .1in .14in; }
+  .box h3 { margin: 0 0 .2em; font-size: 10.5pt; }
+  .yes h3 { color: #1d6b45; }
+  .no h3 { color: #9b3324; }
+  .try { display: flex; gap: .2in; align-items: center; border-top: 2px solid #0b1736; padding-top: .14in; }
+  .qr { width: .95in; height: .95in; border: 2px dashed #4a5466; display: grid; place-items: center; text-align: center; font-size: 7.5pt; color: #4a5466; flex: none; }
+  .ph { font-weight: 700; }
+  .fine { font-size: 8pt; color: #4a5466; }
+</style>
+</head>
+<body>
+  <header class="head">
+    <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M13 27 L17 5 L29 17 Z" fill="#B8681A"/><path d="M51 27 L47 5 L35 17 Z" fill="#B8681A"/>
+      <rect x="11" y="15" width="42" height="40" rx="15" fill="#F2A541"/><rect x="21" y="33" width="22" height="18" rx="9" fill="#FBF7EF"/>
+      <circle cx="23.5" cy="28" r="3.2" fill="#13294B"/><circle cx="40.5" cy="28" r="3.2" fill="#13294B"/>
+      <ellipse cx="32" cy="37.5" rx="4.2" ry="3" fill="#13294B"/><path d="M27.5 43.5 q4.5 3.2 9 0" stroke="#13294B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>Scamdog</h1>
+      <p class="motto">Pause. Verify. Call the family.</p>
+      <p class="meta">Conrad Challenge · Cyber-Technology &amp; Security · Concept-stage prototype, designed for integration into a bank's app</p>
+    </div>
+    <div class="sim">SIMULATED<br>PROTOTYPE</div>
+  </header>
+
+  <section>
+    <h2>The problem</h2>
+    <div class="stats">
+      <div class="stat">
+        <p class="num">About $3 billion</p>
+        <p>Adults 60+ reported about $3 billion in fraud losses in 2025; the FTC estimates the overall cost of fraud to older adults could be as high as $119.5 billion.</p>
+        <p class="src">FTC press release, Oct. 2026: <a href="https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults">ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults</a></p>
+      </div>
+      <div class="stat">
+        <p class="num">$1,059 million</p>
+        <p>Investment scams were the costliest category for older adults, with $1,059 million in reported losses, up 42%.</p>
+        <p class="src">FTC, 2025 data: <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf">ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="flow">
+      <li><b>1. Risk score</b><span>Scamdog scores the payment and explains each red flag.</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><b>2. Bank pause</b><span>The bank pauses risky payments. Money stays put. Every pause has a time limit.</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><b>3. Trusted contact</b><span>A family member calls the customer, then answers "Is this real?"</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li class="end"><b>4. Bank decides</b><span>The answer feeds the bank's rules. The bank releases or cancels.</span></li>
+    </ol>
+  </section>
+
+  <section class="two">
+    <div class="box yes">
+      <h3>What Scamdog does</h3>
+      <ul>
+        <li>Scores payments and explains why, in plain words</li>
+        <li>Recommends a pause to the bank's rules</li>
+        <li>Asks a trusted contact to verify inside the bank's app</li>
+      </ul>
+    </div>
+    <div class="box no">
+      <h3>What Scamdog does not do</h3>
+      <ul>
+        <li>Listen to calls (only an opt-in yes/no "on a call" signal)</li>
+        <li>Hold or move money</li>
+        <li>Override the bank's decision</li>
+        <li>Let the account holder alone release a high-risk hold</li>
+        <li>Store account numbers or balances</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="box">
+      <h3>Simulated</h3>
+      <p>All people, payees, amounts and the bank are fictional. Every score and metric is labeled SIMULATED. State hold limits are placeholders, not legal advice.</p>
+    </div>
+    <div class="box">
+      <h3>Not yet validated</h3>
+      <p>Bank adoption, pricing, real false-hold rates, legal review of hold rules, and usability testing with older adults.</p>
+    </div>
+  </section>
+
+  <footer class="try">
+    <div class="qr"><span><span class="ph">[QR_CODE]</span><br>placeholder</span></div>
+    <div>
+      <p><b>Try the demo and the 90-second tour:</b> <span class="ph">[DEMO_URL: placeholder]</span></p>
+      <p class="fine">Runs in the browser. No sign-in, no data collected. To our knowledge, no bank-ready product pairs a bank-controlled pause with trusted-contact verification. Existing tools include bank warnings, behavioral fraud detection, family alert services and state-law holds.</p>
+    </div>
+  </footer>
+</body>
+</html>

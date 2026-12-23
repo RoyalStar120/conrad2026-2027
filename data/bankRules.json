@@ -1,0 +1,48 @@
+{
+  "_note": "Fictional rules for a simulation. Not a real bank policy. Needs legal review.",
+  "bankName": "Tidewell Community Bank",
+  "officerReviewAtOrAbove": 5000,
+  "demoMfaCode": "482913",
+  "rules": [
+    {
+      "id": "H-1",
+      "text": "The account holder alone can never release a HIGH-risk hold."
+    },
+    {
+      "id": "H-2",
+      "text": "A trusted contact's answer counts only after they sign in to the bank app (MFA) and confirm they called the customer's saved number."
+    },
+    {
+      "id": "H-3",
+      "text": "Trusted contact says YES: the payment goes to release review. Payments of $5,000 or more also need a fraud officer to approve."
+    },
+    {
+      "id": "H-4",
+      "text": "Trusted contact says NO: the payment is cancelled and flagged to the fraud team."
+    },
+    {
+      "id": "H-5",
+      "text": "Trusted contact can't reach the customer: the hold stays, and the bank checks with the customer directly."
+    },
+    {
+      "id": "H-6",
+      "text": "Every hold has a time limit, set by the example state's rules. At the limit the bank's setting applies: keep it paused until the bank checks directly, or release it and escalate to the fraud team. Everyone is notified. It is never released silently. (Bank setting. Needs legal review.)"
+    },
+    {
+      "id": "H-7",
+      "text": "A new trusted contact has a 72-hour waiting period. The customer and existing contacts are told right away. A contact who is still waiting cannot verify payments."
+    }
+  ],
+  "contactCoolingOffHours": 72,
+  "expiryBehaviors": [
+    {
+      "id": "hold_for_bank",
+      "label": "Keep it paused until the bank checks with the customer directly"
+    },
+    {
+      "id": "release_escalate",
+      "label": "Release it, and escalate to the fraud team"
+    }
+  ],
+  "defaultExpiry": "hold_for_bank"
+}

@@ -1,0 +1,14 @@
+{
+  "_note": "ILLUSTRATIVE PLACEHOLDER VALUES ONLY. These are made-up example states, not real state law. Not legal advice. Needs legal review before any real use.",
+  "default": "A",
+  "states": [
+    { "id": "A", "name": "Example State A", "holdHours": 48,
+      "notify": [ { "atHours": 0, "text": "Customer and trusted contact notified in the app" } ] },
+    { "id": "B", "name": "Example State B", "holdHours": 120,
+      "notify": [ { "atHours": 0, "text": "Customer and trusted contact notified in the app" },
+                  { "atHours": 24, "text": "Report sent to adult protective services (example rule)" } ] },
+    { "id": "C", "name": "Example State C", "holdHours": 24,
+      "notify": [ { "atHours": 0, "text": "Customer and trusted contact notified in the app" },
+                  { "atHours": 12, "text": "Reminder sent to the trusted contact" } ] }
+  ]
+}

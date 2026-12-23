@@ -1,0 +1,15 @@
+{
+  "_note": "FICTIONAL scam script for a simulation, based on the common bank-impostor pattern described in FTC consumer alerts. Not a transcript of a real call.",
+  "title": "The \"safe account\" call: Scenario 3",
+  "rows": [
+    { "t": "0:00", "scammer": "Hello, this is the fraud department at your bank. We've seen suspicious activity on your account.", "app": "Nothing yet. Scamdog never hears calls. If Rose opted in, the bank app only knows \"on a call: yes\"." },
+    { "t": "0:40", "scammer": "A hacker is inside your account right now. Your savings are at risk.", "app": "Nothing yet. No payment has been started." },
+    { "t": "1:30", "scammer": "To protect your money, we'll move it to a safe account. Open your bank app.", "app": "Rose opens her bank app. It looks normal." },
+    { "t": "2:10", "scammer": "Send $9,500 by wire to Norvale Account Services. Hurry.", "app": "Scamdog scores the payment: new payee +25, much bigger than usual +30, wire +25, on a call +20 = 100, HIGH.", "key": true },
+    { "t": "2:12", "scammer": "Did it go through? Do it NOW.", "app": "The bank rules engine pauses it. Rose sees: \"Woof. Let's double-check that.\" Her money has not left her account.", "key": true },
+    { "t": "2:30", "scammer": "Just tap \"Send it anyway.\" They're slowing you down on purpose.", "app": "Blocked by rule H-1: Rose can't release a high-risk pause alone. The bank logs it as possible coaching." },
+    { "t": "2:45", "scammer": "Don't tell your family. They could get in trouble.", "app": "Maya gets a notice inside her own bank app: \"Rose's payment needs your help.\"" },
+    { "t": "4:00", "scammer": "Why is this taking so long?! Your money is disappearing!", "app": "Maya signs in with a one-time code and calls Rose on her saved number. Rose hangs up on the \"bank\" to answer.", "key": true },
+    { "t": "6:00", "scammer": "Hello? Hello?", "app": "Maya taps \"No, this looks like a scam.\" The bank cancels the payment and flags it to its fraud team. $9,500 stays with Rose." }
+  ]
+}
