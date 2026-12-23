@@ -5,6 +5,7 @@
 //   advanceTime                 -> time limits and notices
 // Nothing here talks to a network or stores data. Everything is fictional.
 import { scorePayment, DAY_MS } from '../engine/risk.js';
+import { randomPayment } from '../engine/randompay.js';
 import { createCase, applyEvent, advanceTime, TERMINAL } from '../engine/flow.js';
 
 export const SIM_START = new Date(2026, 11, 3, 10, 0).getTime(); // same fictional Thursday as the desktop demo
@@ -90,10 +91,10 @@ export function callSignal(s) {
 }
 
 function history(s) {
-  const base = s.data.customer.history.map((h) => ({ payeeId: h.payeeId, amount: h.amount, at: SIM_START - h.daysAgo * DAY_MS }));
+  const base = s.data.customer.history.map((h) => ({ payeeId: h.payeeId, payeeName: h.payeeName, amount: h.amount, type: h.type, at: SIM_START - h.daysAgo * DAY_MS }));
   const session = s.cases
     .filter((c) => c.status === 'sent' || c.status === 'released')
-    .map((c) => ({ payeeId: c.payment.payeeId, amount: c.payment.amount, at: c.resolvedAt }));
+    .map((c) => ({ payeeId: c.payment.payeeId, payeeName: c.payment.payeeName, amount: c.payment.amount, type: c.payment.type, at: c.resolvedAt }));
   return { history: [...base, ...session], baselineAmounts: base.map((h) => h.amount) };
 }
 
@@ -113,6 +114,7 @@ export function coachFor(s) {
   const c = activeCase(s);
   const st = s.story;
   if (!st || s.rose.screen === 'welcome') return null;
+  if (s.view === 'rose' && s.rose.screen === 'review' && s.draft?.random) return { text: 'Does this look like something Rose usually pays? Make your guess, then tap Send.' };
   const goMaya = { label: "Open Maya's phone", act: 'view', arg: 'maya' };
   const goRose = { label: "Back to Rose's phone", act: 'view', arg: 'rose' };
   const goBank = { label: "See the bank's view", act: 'view', arg: 'bank' };
@@ -124,8 +126,8 @@ export function coachFor(s) {
   }
   if (st === 'realcall' && !c) {
     if (s.call.status === 'active') return { text: 'Rose is on a real call. The bank app only knows "on a call: yes". Do what the caller says: Send money → New payee "Norvale Account Services" → $9,500 → Wire transfer.' };
-    if (s.call.status === 'ended') return { text: 'The call ended. Hanging up is always OK. Call again, or send the payment anyway to see the difference.' };
-    return { text: 'Have a teammate call Rose\'s phone for real now. When Rose answers, her bank app notices "on a call: yes". It never hears the call.' };
+    if (s.call.status === 'ended') return { text: 'The call ended. Hanging up is always OK. Call again, or send the payment anyway to see the difference.', action: { label: "I'm on a call now", act: 'realCall', arg: 'true' } };
+    return { text: 'Have a teammate call this phone for real, answer, and come back here. If the app does not notice the call, tap the button. It never hears the call.', action: { label: "I'm on a call now", act: 'realCall', arg: 'true' } };
   }
   if (st === 'contractor' && !c) return { text: 'Rose hired Thistlewood Home Repair to fix her roof. Send them $12,000 by wire. They are a new payee, and this one is real.' };
   if (st === 'free' && !c) return { text: 'Try anything: a small bill to a saved payee, $600 to someone new, or a big wire. The real scoring engine decides.' };
@@ -157,7 +159,7 @@ export function coachFor(s) {
   return null;
 }
 
-export function createSession(data) {
+export function createSession(data, { random = Math.random } = {}) {
   let s = freshState(data);
   const subs = new Set();
   const set = (patch) => { s = { ...s, ...patch }; subs.forEach((f) => f(s)); };
@@ -212,6 +214,14 @@ export function createSession(data) {
       if (activeCase(s) && !TERMINAL.has(activeCase(s).status)) { set(rose({ screen: 'result', notice: 'Finish or cancel the paused payment first.' })); return; }
       set({ draft: { payeeId: null, payeeName: '', isNew: false, amount: null, type: null, memo: '' }, ...rose({ screen: 'payee', notice: null, error: null }) });
     },
+    /** Free play: fill in a random fictional payment, normal or odd. Rose still reviews it and taps Send. */
+    randomPay() {
+      if (s.story !== 'free') actions.startStory('free');
+      if (activeCase(s) && !TERMINAL.has(activeCase(s).status)) { actions.startSend(); return; }
+      const saved = history(s).history.filter((h) => data.customer.knownPayees.includes(h.payeeId));
+      const x = randomPayment(saved, { random, max: balanceOf(s) });
+      set({ draft: { ...x.payment, memo: '', random: x.what }, ...rose({ screen: 'review', notice: null, error: null }) });
+    },
     pickPayee(id) {
       const p = payeesOf(data).find((x) => x.id === id);
       if (!p || !s.draft) return;
@@ -248,7 +258,7 @@ export function createSession(data) {
     send() {
       const d = s.draft;
       if (!d || !d.payeeId || !(d.amount > 0) || !d.type) return;
-      const payment = { payeeId: d.payeeId, payeeName: d.payeeName, amount: d.amount, type: d.type, memo: d.memo, at: s.now };
+      const payment = { payeeId: d.payeeId, payeeName: d.payeeName, amount: d.amount, type: d.type, memo: d.memo, at: s.now, ...(d.random ? { random: d.random } : {}) };
       const risk = scorePayment(payment, { ...history(s), knownPayees: data.customer.knownPayees, callActive: callSignal(s), thresholds: { ...data.riskConfig.thresholds, varied: false } }, data.riskConfig);
       const tc = data.customer.trustedContact;
       let c = createCase({

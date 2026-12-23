@@ -2,7 +2,7 @@
 import { money, SIM } from '../ui/format.js';
 import { generateSynthetic, evaluate, curve, amountOnlyRule } from '../engine/synthetic.js';
 
-const C = { real: '#257de0', scam: '#f47230' }; // validated categorical slots 1 & 2 (dataviz reference palette)
+const C = { real: '#13294b', scam: '#b8680c' }; // landing page navy and a darker amber (3:1 or better on white)
 
 export function mountTuner(el, data) {
   const set = generateSynthetic(data.riskConfig);

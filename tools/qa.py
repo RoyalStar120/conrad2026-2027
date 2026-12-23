@@ -5,7 +5,7 @@ Covers the parts of docs/qa-checklist.md that a script can check. The browser ch
 import re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'demo/index.html', 'phone/index.html']
+PAGES = ['index.html', 'demo/index.html', 'phone/index.html', 'call/index.html']
 fails, notes = [], []
 
 def read(p): return (ROOT / p).read_text(encoding='utf-8')
@@ -13,7 +13,7 @@ def ok(cond, msg):
     print(('PASS  ' if cond else 'FAIL  ') + msg)
     if not cond: fails.append(msg)
 
-code_files = [p for p in ROOT.glob('src/**/*.js')] + [ROOT / 'assets/site.css', ROOT / 'src/styles.css', ROOT / 'src/phone/phone.css', ROOT / 'phone/sw.js']
+code_files = [p for p in ROOT.glob('src/**/*.js')] + [ROOT / 'assets/site.css', ROOT / 'src/styles.css', ROOT / 'src/phone/phone.css', ROOT / 'src/ui/app.css', ROOT / 'call/call.css', ROOT / 'phone/sw.js']
 
 # 1. Every local file a page loads or links to exists.
 missing = []
@@ -24,7 +24,7 @@ for page in PAGES:
         target = (base / ref)
         if ref.endswith('/'): target = target / 'index.html'
         if not target.exists(): missing.append(f'{page} -> {ref}')
-for css in ['assets/site.css', 'src/styles.css', 'src/phone/phone.css']:
+for css in ['assets/site.css', 'src/styles.css', 'src/phone/phone.css', 'src/ui/app.css', 'call/call.css']:
     for ref in re.findall(r'url\(["\']?([^)"\']+)', read(css)):
         if not ref.startswith(('data:', 'http')) and not ((ROOT / css).parent / ref).exists(): missing.append(f'{css} -> {ref}')
 ok(not missing, 'All local links and files exist' + (f': missing {missing}' if missing else ''))
@@ -109,25 +109,19 @@ def lum(h):
 def ratio(a, b):
     la, lb = sorted([lum(a), lum(b)], reverse=True); return (la + 0.05) / (lb + 0.05)
 pairs = [
-    ('body text', '#1b2430', '#f5f6f9', 4.5), ('muted text', '#4a5466', '#f5f6f9', 4.5), ('muted on white', '#4a5466', '#ffffff', 4.5),
-    ('link', '#1f4fbf', '#ffffff', 4.5), ('link on paper', '#1f4fbf', '#f5f6f9', 4.5), ('stat number', '#a3214f', '#ffffff', 4.5),
-    ('blue button', '#ffffff', '#2f5fd8', 4.5), ('text on navy', '#eef2fb', '#0b1736', 4.5), ('muted on navy', '#b3bfd9', '#0b1736', 4.5),
-    ('muted on navy card', '#b3bfd9', '#13234a', 4.5), ('pink on navy', '#ff8fb1', '#0b1736', 4.5), ('pink on navy card', '#ff8fb1', '#13234a', 4.5),
-    ('link on navy', '#a9c2ff', '#0b1736', 4.5), ('banner', '#0b1736', '#f2a541', 4.5), ('hero top (worst case)', '#eef2fb', '#1a3473', 4.5),
-    ('pink on hero top', '#ff8fb1', '#1a3473', 3.0), ('hero muted on top', '#b3bfd9', '#1a3473', 4.5),
-    ('demo: amber timer on navy', '#ffc46b', '#0b1736', 4.5), ('demo: call chip', '#ffffff', '#1d7a4c', 4.5), ('demo: stop button', '#ffffff', '#c23b5a', 4.5),
-    ('demo: muted on phone card', '#b3bfd9', '#13234a', 4.5), ('demo: amber text on light', '#7a4a00', '#f5f6f9', 4.5),
-    ('demo: muted on light', '#4a5466', '#ffffff', 4.5), ('demo: ok green', '#1d6b45', '#ffffff', 4.5), ('demo: stop red', '#9b3324', '#ffffff', 4.5),
-    ('phone: muted on page', '#56606a', '#f2f4f5', 4.5), ('phone: muted on card', '#56606a', '#ffffff', 4.5), ('phone: brand on card', '#0b5563', '#ffffff', 4.5),
-    ('phone: white on brand', '#ffffff', '#0b5563', 4.5), ('phone: brand on soft', '#0b5563', '#e3eff1', 4.5), ('phone: hold pill', '#8a4b00', '#fff3dd', 4.5),
-    ('phone: ok pill', '#1b6e3f', '#e5f3ea', 4.5), ('phone: stop pill', '#b3261e', '#fce8e6', 4.5), ('phone: white on stop', '#ffffff', '#b3261e', 4.5),
-    ('phone: disabled button', '#5f6870', '#e4e7ea', 4.5), ('phone: guide text', '#f2f4f5', '#1f2328', 4.5), ('phone: guide label', '#f2b451', '#1f2328', 4.5),
-    ('phone: guide button', '#15191e', '#f2b451', 4.5), ('phone: call muted (lightest bg)', '#c3cbd2', '#46515c', 4.5), ('phone: call pill', '#ffffff', '#1d7a3e', 4.5),
-    ('phone: lock text (lightest bg)', '#e6ebf0', '#4b6075', 4.5), ('phone: notice', '#6e1a14', '#fce8e6', 4.5), ('phone: console sub', '#c3cbd2', '#1f2933', 4.5),
-    ('flow: idle detail', '#9aa3ad', '#1f2328', 4.5), ('flow: active detail', '#e3e7eb', '#2a2519', 4.5), ('flow: flag detail', '#e3e7eb', '#2a1d1c', 4.5),
-    ('flow: flag mark', '#ff9a92', '#2a1d1c', 3), ('flow: sim chip', '#15191e', '#f2b451', 4.5), ('flow: subtitle', '#c3cbd2', '#14171b', 4.5),
-    ('phone: hint label', '#8a4b00', '#fff3dd', 4.5), ('phone: tab inactive', '#56606a', '#ffffff', 4.5),
-    ('focus ring on navy (UI)', '#a9c2ff', '#0b1736', 3.0), ('focus ring on light (UI)', '#1f5fbf', '#ffffff', 3.0), ('flow arrow (UI)', '#6b7488', '#ffffff', 3.0),
+    ('demo: ink on page', '#0b0b0b', '#f2f1ee', 4.5), ('demo: muted on page', '#665f56', '#f2f1ee', 4.5), ('demo: muted on card', '#665f56', '#ffffff', 4.5), ('demo: muted on sand card', '#665f56', '#f4eee3', 4.5),
+    ('demo: label on night', '#c9c2b8', '#171516', 4.5), ('demo: chip on night', '#f4eee3', '#2c2829', 4.5), ('demo: amber on night', '#f2a541', '#171516', 4.5), ('demo: ok pill', '#13294b', '#e3e8f0', 4.5),
+    ('demo: review pill', '#0b0b0b', '#e2d4be', 4.5), ('demo: held pill', '#5f3b00', '#fbe6c6', 4.5), ('demo: eyebrow on page', '#5f3b00', '#f2f1ee', 4.5), ('demo: disabled button', '#5f574c', '#ebe1d0', 4.5),
+    ('demo: error', '#3d2700', '#fbe6c6', 4.5), ('demo: scam marks on card (UI)', '#b8680c', '#ffffff', 3.0), ('demo: real marks on card (UI)', '#13294b', '#ffffff', 3.0),
+    ('phone: guide on night', '#f4f2ee', '#171516', 4.5), ('phone: quiet on night', '#c9c2b8', '#171516', 4.5), ('phone: quiet on page', '#6b665f', '#f2f1ee', 4.5), ('phone: guide on page', '#45413c', '#f2f1ee', 4.5),
+    ('flow: idle detail', '#a49f98', '#211e1e', 4.5), ('flow: idle title', '#c9c2b8', '#211e1e', 4.5), ('flow: active', '#f4f2ee', '#3d2f1a', 4.5), ('flow: cancelled', '#0b0b0b', '#e2d4be', 4.5), ('flow: number', '#c9c2b8', '#3a3536', 4.5),
+    ('site: ink on sand', '#0b0b0b', '#e2d4be', 4.5), ('site: note on sand', '#4a443c', '#e2d4be', 4.5), ('site: body on paper', '#45413c', '#f2f1ee', 4.5),
+    ('site: label on paper', '#6b665f', '#f2f1ee', 4.5), ('site: label on white', '#6b665f', '#ffffff', 4.5), ('site: options on night', '#a49f98', '#171516', 4.5),
+    ('site: scene 1', '#f4f2ee', '#1c1916', 4.5), ('site: scene 2', '#161514', '#cec5bb', 4.5), ('site: scene 3', '#f4f2ee', '#13294b', 4.5),
+    ('site: unlit lead words (large)', '#8a857f', '#ffffff', 3.0), ('site: focus on night (UI)', '#ffd9a0', '#171516', 3.0), ('site: focus on sand (UI)', '#1f5fbf', '#e2d4be', 3.0),
+    ('call: muted on tint', '#665f56', '#f4eee3', 4.5), ('call: chip', '#5f3b00', '#fbe6c6', 4.5), ('call: ink on amber', '#0b0b0b', '#f2a541', 4.5), ('call: small on navy', '#cfd6e2', '#13294b', 4.5),
+    ('call: script label', '#b8b1a7', '#2a2627', 4.5), ('call: placeholder', '#756d63', '#ffffff', 4.5), ('call: switch off (UI)', '#7a736a', '#ffffff', 3.0),
+    ('focus ring on light (UI)', '#1f5fbf', '#f2f1ee', 3.0), ('focus ring in the phone (UI)', '#1f5fbf', '#f4eee3', 3.0),
 ]
 low = [f'{n} {ratio(a, b):.2f}' for n, a, b, need in pairs if ratio(a, b) < need]
 ok(not low, f'Contrast: {len(pairs)} color pairs meet WCAG AA' + (f': low {low}' if low else ''))

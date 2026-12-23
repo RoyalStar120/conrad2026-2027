@@ -82,7 +82,7 @@ function historyFor(s) {
   const base = s.data.customer.history.map((h) => ({ ...h, at: SIM_START - h.daysAgo * DAY_MS }));
   const session = s.cases
     .filter((c) => c.runId === s.runId && (c.status === 'sent' || c.status === 'released'))
-    .map((c) => ({ payeeId: c.payment.payeeId, amount: c.payment.amount, at: c.resolvedAt }));
+    .map((c) => ({ payeeId: c.payment.payeeId, amount: c.payment.amount, type: c.payment.type, at: c.resolvedAt }));
   return { history: [...base, ...session], baselineAmounts: base.map((h) => h.amount) };
 }
 

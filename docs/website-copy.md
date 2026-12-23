@@ -31,7 +31,7 @@ Older adults are often targeted. Banks already have warnings and fraud teams, bu
 
 ## How Scamdog works
 
-**1. Score.** When you send money, Scamdog checks five signals: a new payee, an amount much bigger than usual, a hard-to-undo payment type (wire, crypto, gift cards), whether you're on a phone call (a yes/no signal you opt into), and payments to one place that keep growing or get split up. It explains every red flag in plain words.
+**1. Score.** When you send money, Scamdog compares it with your past payments and checks for warning signs: a new payee, an amount much bigger than you usually pay (overall, or to that payee), the same payment twice, several new payees in one day, a hard-to-undo payment type (wire, crypto, gift cards), whether you're on a phone call (a yes/no signal you opt into), and payments to one place that keep growing or get split up. It explains every red flag in plain words.
 
 **2. Pause.** Everyday payments go straight through. Medium-risk payments get one quick question. High-risk payments are **paused by your bank**, and your money stays in your account.
 

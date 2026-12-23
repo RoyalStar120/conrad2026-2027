@@ -9,7 +9,7 @@ import { mountRedTeam } from './views/redteam.js';
 import { mountTuner } from './views/tuner.js';
 import { mountRoadmap } from './views/roadmap.js';
 import { TOUR, TOUR_LENGTH } from './demo/tour.js';
-import { duration, clockTime } from './ui/format.js';
+import { duration, clockTime, shortTime } from './ui/format.js';
 import { dog } from './ui/mascot.js';
 
 const $ = (id) => document.getElementById(id);
@@ -66,6 +66,7 @@ function renderNav(s) {
 let lastAnnounce = '';
 function render(s) {
   const focusId = document.activeElement?.id;
+  const kept = [...document.querySelectorAll('.app')].map((el) => [el.dataset.key, el.querySelector('.sc').scrollTop]);
   renderNav(s);
   $('director').innerHTML = renderDirector(s);
   $('tabs').innerHTML = tabs(s);
@@ -73,6 +74,11 @@ function render(s) {
   $('view-maya').innerHTML = renderMaya(s);
   $('view-bank').innerHTML = renderBank(s);
   $('stage').dataset.tab = s.ui.tab;
+  // Same screen as before: stay where the reader scrolled to. New screen: ease it in.
+  document.querySelectorAll('.app').forEach((el, i) => {
+    if (el.dataset.key === kept[i]?.[0]) el.querySelector('.sc').scrollTop = kept[i][1];
+    else el.classList.add('enter');
+  });
   if (focusId) $(focusId)?.focus({ preventScroll: true });
   if (s.announce && s.announce !== lastAnnounce && !tour) {
     $('announcer').textContent = s.announce;
@@ -91,6 +97,7 @@ function updateClocks(s) {
     const left = Number(el.dataset.countdown) - s.now;
     el.textContent = left > 0 ? duration(left) : 'time limit reached';
   });
+  document.querySelectorAll('[data-sbtime]').forEach((el) => { el.textContent = shortTime(s.now).replace(/\s?[AP]M$/, ''); });
   document.querySelectorAll('[data-clock]').forEach((el) => { el.textContent = clockTime(s.now); });
 }
 

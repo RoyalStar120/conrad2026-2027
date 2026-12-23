@@ -151,6 +151,10 @@ function detail(s, c) {
       <tbody>${r.reasons.map((x) => `<tr><td>${esc(x.plain)}</td><td class="muted">${esc(x.detail)}</td><td>+${x.points}</td></tr>`).join('')}</tbody>
     </table>` : '<p class="quiet">No red flags. Normal for this customer.</p>'}
 
+    <h4>Compared with past payments</h4>
+    <table class="signals"><thead><tr><th scope="col">Check</th><th scope="col">Rose's history</th><th scope="col">This payment</th><th scope="col">Result</th></tr></thead>
+      <tbody>${r.compare.rows.map((x) => `<tr><td>${x.label}</td><td class="muted">${esc(x.usual)}</td><td>${esc(x.now)}</td><td>${x.fits ? 'Usual' : 'Unusual'}</td></tr>`).join('')}</tbody></table>
+
     ${isHold ? `
       <h4>Hold timeline</h4>
       ${timeline(s, c)}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scamdog app screens (simulation)</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../src/ui/app.css">
+  <link rel="stylesheet" href="call.css">
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to the phone</a>
+  <header class="bar">
+    <div class="seg" role="group" aria-label="View"><button id="t-one" aria-pressed="true">Phone</button><button id="t-all" aria-pressed="false">All screens</button></div>
+    <p>Simulation. Fictional people, money and bank.</p>
+  </header>
+  <nav id="list" class="list" aria-label="Screens"></nav>
+  <main id="stage" class="stage" tabindex="-1"></main>
+  <aside id="guide" class="guide" aria-label="Story guide" hidden><h2>What to do next</h2><p id="guide-t"></p><div id="guide-b"></div></aside>
+  <div id="all" class="allv"></div>
+  <p id="say" class="sr" role="status"></p>
+  <noscript><p>These screens need JavaScript.</p></noscript>
+  <script type="module" src="../src/call/app.js"></script>
+</body>
+</html>

@@ -1,14 +1,8 @@
 // Scamdog risk engine (SIMULATED). Pure functions, no I/O.
 // Scamdog only SCORES and EXPLAINS. It never holds, releases or moves money.
 
-export const DAY_MS = 86_400_000;
-
-export function median(nums) {
-  if (!nums.length) return 0;
-  const s = [...nums].sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-}
+import { compareToHistory, median, agoText, DAY_MS } from './history.js';
+export { median, DAY_MS };
 
 // Small deterministic PRNG so "rule variation" is testable.
 function rand(seed) {
@@ -34,10 +28,10 @@ export function thresholdsFor(config, { variation = false, seed = 0 } = {}) {
 /**
  * Score one payment.
  * @param payment  { payeeId, payeeName, amount, type, at }
- * @param ctx      { history:[{payeeId, amount, at}], baselineAmounts:number[], knownPayees:string[],
+ * @param ctx      { history:[{payeeId, amount, type?, at}], baselineAmounts:number[], knownPayees:string[],
  *                   callActive:boolean (opt-in yes/no signal only), thresholds }
  * @param config   riskConfig.json
- * @returns        { score, level, reasons:[{id, points, plain, detail}], thresholds, typical, ratio }
+ * @returns        { score, level, reasons:[{id, points, plain, detail}], thresholds, typical, ratio, compare }
  */
 export function scorePayment(payment, ctx, config) {
   const {
@@ -74,7 +68,8 @@ export function scorePayment(payment, ctx, config) {
   const windowTotal = splitPriors.reduce((s, h) => s + h.amount, 0) + payment.amount;
 
   // 2. Unusual amount vs this customer's own history (uses the combined total when payments are split)
-  const typical = median(baselineAmounts);
+  const compare = compareToHistory(payment, { history, baselineAmounts, knownPayees }, config);
+  const { typical } = compare;
   const amountForRatio = isSplit ? windowTotal : payment.amount;
   const ratio = typical > 0 ? amountForRatio / typical : Infinity;
   const amountNote = isSplit ? ` (combined total ${fmt(windowTotal)})` : '';
@@ -85,7 +80,7 @@ export function scorePayment(payment, ctx, config) {
       plain: 'This is much bigger than your usual payments.',
       detail: `${ratio.toFixed(1)}× the customer's typical payment (${fmt(typical)})${amountNote}.`,
     });
-  } else if (ratio >= config.amount.highRatio) {
+  } else if (ratio >= config.amount.highRatio && !compare.aboveUsual) { // the payee's own usual amount (6) says it better
     reasons.push({
       id: 'amount_high',
       points: w.amountHigh,
@@ -118,7 +113,8 @@ export function scorePayment(payment, ctx, config) {
   // 5. Escalation: (a) rising amounts to one destination over weeks, or (b) a payment split into pieces
   const recent = priors.filter((h) => now - h.at <= e.windowDays * DAY_MS);
   const amts = [...recent.map((h) => h.amount), payment.amount];
-  const rising = recent.length >= e.minPriorPayments && amts.every((a, i) => i === 0 || a > amts[i - 1]);
+  // Not for saved payees: bills drift up a few dollars, and a real jump is already counted once by check 6.
+  const rising = compare.payeeUsual == null && recent.length >= e.minPriorPayments && amts.every((a, i) => i === 0 || a > amts[i - 1]);
   if (rising) {
     reasons.push({
       id: 'escalation',
@@ -136,9 +132,39 @@ export function scorePayment(payment, ctx, config) {
     });
   }
 
+  // 6. Much more than this customer usually pays this saved payee
+  if (compare.aboveUsual) {
+    reasons.push({
+      id: 'payee_amount',
+      points: w.payeeAmount,
+      plain: `You usually pay them about ${fmt(compare.payeeUsual)}. This is ${fmt(payment.amount)}.`,
+      detail: `${compare.payeeRatio.toFixed(1)}× the usual amount for this payee.`,
+    });
+  }
+
+  // 7. The same payment again
+  if (compare.repeat) {
+    reasons.push({
+      id: 'repeat',
+      points: w.repeat,
+      plain: `You already paid them ${fmt(payment.amount)} ${agoText(now - compare.repeat.at)}.`,
+      detail: `Same payee and amount within ${config.patterns.repeatDays} days.`,
+    });
+  }
+
+  // 8. Several different new payees in one day
+  if (compare.newPayees >= config.patterns.newPayeeCount) {
+    reasons.push({
+      id: 'new_payees',
+      points: w.newPayees,
+      plain: `You've paid ${compare.newPayees} new people in one day. That's unusual for you.`,
+      detail: `${compare.newPayees} first-time payees within ${config.patterns.newPayeeHours}h.`,
+    });
+  }
+
   const score = reasons.reduce((s, r) => s + r.points, 0);
   const level = score >= thresholds.high ? 'high' : score >= thresholds.medium ? 'medium' : 'low';
-  return { score, level, reasons, thresholds, typical, ratio };
+  return { score, level, reasons, thresholds, typical, ratio, compare };
 }
 
 function fmt(n) {

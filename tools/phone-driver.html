@@ -13,7 +13,7 @@ f.onload = async () => {
     else if (op === 'click') { const el = d.querySelector(a); if (!el) { document.title = 'MISSING ' + a; } else el.click(); }
     else if (op === 'fill') { const k = a.lastIndexOf('='); d.querySelector(a.slice(0, k)).value = a.slice(k + 1); }
     else if (op === 'submit') d.querySelector(a).requestSubmit();
-    else if (op === 'scroll') d.getElementById('screen').scrollTop = Number(a);
+    else if (op === 'scroll') d.querySelector('#app .sc').scrollTop = Number(a);
     await wait(250);
   }
 };

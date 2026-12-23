@@ -5,31 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Scamdog phone demo (simulation)</title>
   <meta name="description" content="A simulated bank app with Scamdog built in. Fictional people, money and bank. Student prototype for the Conrad Challenge.">
-  <meta name="theme-color" content="#0b5563">
+  <meta name="theme-color" content="#171516">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Scamdog">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="../src/ui/app.css">
   <link rel="stylesheet" href="../src/phone/phone.css">
 </head>
 <body>
   <a class="skip" href="#screen">Skip to the app</a>
   <div class="device">
     <div class="demo-bar">
+      <a class="home-link" href="../" aria-label="Scamdog home"><img src="../assets/mark.svg" alt="" width="34" height="34"></a>
       <span class="sim-chip">SIMULATION</span>
       <span id="who" class="who">Phone demo</span>
       <button id="menu-btn" class="menu-btn" data-ui="menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">Demo menu</button>
     </div>
     <main id="screen" class="screen" tabindex="-1">
-      <div class="body"><p>Loading the simulated bank app…</p></div>
+      <div class="app" id="app"><div class="pg gate"><p class="sc">Loading the simulated bank app…</p></div></div>
     </main>
     <div id="coach" class="coach" hidden>
-      <p class="coach-label"><span class="coach-dot" aria-hidden="true"></span>Story guide</p>
+      <p class="coach-label">What to do next</p>
       <p id="coach-text" class="coach-text"></p>
-      <div class="coach-row"><span id="coach-act"></span><button class="link-btn light" data-ui="tips-off">Hide guide</button></div>
+      <div class="coach-row"><span id="coach-act"></span><button class="quiet-btn" data-ui="tips-off">Hide guide</button></div>
     </div>
     <button id="tips-on" class="tips-on" data-ui="tips-on" hidden>Show story guide</button>
     <div id="sheet" class="sheet" hidden></div>

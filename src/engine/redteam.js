@@ -66,7 +66,7 @@ export function runAttack(id, D) {
       return R(c.status === 'held' ? 'blocked' : 'worked', 0, [
         'Call signal: off.',
         `The wire still scored ${lvl(c)}: new payee, a much bigger amount than usual, and a wire transfer.`,
-      ], 'The call signal is one of five signals. It adds points, but a risky payment is still risky without it.', 'Five signals');
+      ], 'The call signal is only one of several checks. It adds points, but a risky payment is still risky without it.', 'Several checks');
     }
     case 'impersonate_maya': {
       const c = pay(D, env, WIRE, { callActive: true });

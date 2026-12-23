@@ -5,7 +5,17 @@
     "amountHigh": 15,
     "amountVeryHigh": 30,
     "callActive": 20,
-    "escalation": 45
+    "escalation": 45,
+    "payeeAmount": 30,
+    "repeat": 30,
+    "newPayees": 30
+  },
+  "patterns": {
+    "payeeRatio": 3,
+    "payeeMinExtra": 100,
+    "repeatDays": 3,
+    "newPayeeHours": 24,
+    "newPayeeCount": 3
   },
   "amount": {
     "highRatio": 3,

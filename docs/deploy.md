@@ -2,7 +2,7 @@
 
 The whole site is static files. The landing page is `index.html` at the root, and the demo is in `demo/`. All links are relative, so the site works at any address, including a subfolder like `yourname.github.io/scamdog/`.
 
-**Upload these:** `index.html`, `.nojekyll`, `assets/`, `demo/`, `phone/`, `src/`, `data/`.
+**Upload these:** `index.html`, `.nojekyll`, `assets/`, `demo/`, `phone/`, `call/`, `src/`, `data/`.
 
 **You can leave these out:** `docs/`, `tests/`, `tools/` and `README.md`. They do no harm if uploaded, but they aren't needed. Only upload `docs/` if you want judges to be able to read the docs.
 

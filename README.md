@@ -65,7 +65,7 @@ The script uses Node if it's installed. Otherwise it uses the JavaScript engine 
 
 1. Plain HTML + ES modules + CSS. There's no build step, because this machine has no Node and the brief allows "plain HTML/JS if simpler".
 2. Fictional data lives in JSON: customer, scenarios, risk weights, bank rules (and state rules in Phase 2).
-3. Pure risk engine (`scorePayment`): five explainable signals, each with points and a plain-language reason.
+3. Pure risk engine (`scorePayment`): eight explainable signals, each with points and a plain-language reason. `engine/history.js` compares each payment with the customer's own past payments (payee, that payee's usual amount, payment type, repeats).
 4. Pure state machine (`applyEvent`) that splits authority: Scamdog scores, the bank rules engine decides, the trusted contact only gives input.
 5. Simulated clock with speed control, so 48-hour holds can be demoed in seconds.
 6. Four views share one store: Rose's app, Maya's app, the bank console, and the director panel.
@@ -81,9 +81,12 @@ index.html              landing page (Phase 5)
 demo/index.html         demo page shell, simulation banner, privacy line
 phone/                  phone demo: page, home-screen manifest, offline cache, icons
 src/phone/session.js    phone demo logic (DOM-free)                ← unit tested
-src/phone/app.js        phone demo screens, side-by-side view, live link
+src/phone/app.js        phone demo page: story guide, menu, side-by-side view, live link
+src/call/screens.js     every phone screen (state in, HTML out)    ← shared by /phone/ and /call/
+src/ui/app.css          how the simulated phones look              ← shared by /phone/, /demo/ and /call/
+call/                   all 24 phone screens on one page (?all), for design work
 tools/live_server.py    optional relay for the two-device live demo (presenting only)
-assets/favicon.svg      paw-shield icon
+assets/mark.svg         dog-ear mark (site icon)
 data/
   customer.json         Rose (fictional) + her normal payment history
   scenarios.json        scripted scenarios 1–5 and attacks 6a/6b/6c (multi-step, with time jumps)
@@ -95,6 +98,8 @@ src/
   main.js               loads JSON, renders, wires events, runs the sim clock
   store.js              state + actions (the only place that calls the engine)
   engine/risk.js        scorePayment(), thresholdsFor()       ← pure, unit tested
+  engine/history.js     compareToHistory(): this payment vs past ones ← pure, unit tested
+  engine/randompay.js   random normal/odd payments for testing    ← pure, unit tested
   engine/flow.js        createCase(), applyEvent(), advanceTime() ← pure, unit tested
   engine/contacts.js    trusted-contact waiting period (rule H-7) ← pure, unit tested
   engine/metrics.js     SIMULATED session metrics                ← pure, unit tested

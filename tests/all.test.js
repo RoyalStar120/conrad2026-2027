@@ -1,5 +1,7 @@
 import { test, eq, ok, section, finish, loadJSON } from './harness.js';
 import { scorePayment, thresholdsFor, DAY_MS } from '../src/engine/risk.js';
+import { median } from '../src/engine/history.js';
+import { randomPayment } from '../src/engine/randompay.js';
 import { createCase, applyEvent, advanceTime } from '../src/engine/flow.js';
 import { initialContacts, addContact, verifierFor, reportContact, contactStatus } from '../src/engine/contacts.js';
 import { computeMetrics } from '../src/engine/metrics.js';
@@ -86,6 +88,62 @@ test('Rule variation never flips single-step scenarios to the wrong level', () =
     const thresholds = thresholdsFor(cfg, { variation: true, seed: s });
     for (const id of [1, 2, 3, 5, '6a']) eq(score(id, { thresholds }).level, step0(id).expected, `seed ${s} scenario ${id}`);
   }
+});
+
+section('Comparing with past payments');
+const pay = (p, extra = {}) => scorePayment({ type: 'bill', at: NOW, ...p }, { ...baseCtx, ...extra }, cfg);
+const has = (r, id) => r.reasons.some((x) => x.id === id);
+test('Every usual payee at its usual amount is LOW and fits the history', () => {
+  for (const id of customer.knownPayees) {
+    const past = history.filter((h) => h.payeeId === id);
+    const usual = median(past.map((h) => h.amount));
+    for (const k of [0.8, 0.93, 1.07, 1.2]) { const r = pay({ payeeId: id, amount: Math.round(usual * k) + 0.5, type: past[0].type }); eq(r.score, 0, `${id} ×${k}`); ok(r.compare.fits); }
+  }
+});
+test('A $500 power bill (usually about $91) gets a question, and says why', () => {
+  const r = pay({ payeeId: 'fernvale-power', amount: 500 });
+  eq(r.level, 'medium'); eq(r.reasons.map((x) => x.id), ['payee_amount']); ok(/usually pay them about \$91/.test(r.reasons[0].plain));
+});
+test('One big jump on a saved bill counts once: a question, not a pause', () => {
+  const r = pay({ payeeId: 'city-water', amount: 654 }); eq(r.level, 'medium'); ok(!has(r, 'escalation'));
+});
+test('A scammer posing as a saved payee: $9,500 wire to the power company is HIGH', () => {
+  eq(pay({ payeeId: 'fernvale-power', amount: 9500, type: 'wire' }).level, 'high');
+});
+test('A small jump on a small bill is not flagged', () => ok(!has(pay({ payeeId: 'corner-pharmacy', amount: 140, type: 'card' }), 'payee_amount')));
+test('Paying the same bill twice in 3 days is flagged; a month later it is not', () => {
+  const at = (d) => [...history, { payeeId: 'city-water', amount: 63, at: NOW - d * DAY_MS }];
+  ok(has(pay({ payeeId: 'city-water', amount: 63 }, { history: at(1) }), 'repeat'));
+  ok(!has(pay({ payeeId: 'city-water', amount: 63 }, { history: at(30) }), 'repeat'));
+});
+test('A bill that creeps up a few dollars is not an escalation', () => {
+  const h = [...history, { payeeId: 'fernvale-power', amount: 93, at: NOW - 10 * DAY_MS }];
+  eq(pay({ payeeId: 'fernvale-power', amount: 95 }, { history: h }).score, 0);
+});
+test('A third new payee in one day is flagged; the second is not', () => {
+  const one = [...history, { payeeId: 'a', amount: 50, at: NOW - HOUR }];
+  const two = [...one, { payeeId: 'b', amount: 50, at: NOW - HOUR / 2 }];
+  ok(!has(pay({ payeeId: 'c', amount: 50 }, { history: one }), 'new_payees')); ok(has(pay({ payeeId: 'c', amount: 50 }, { history: two }), 'new_payees'));
+});
+test('Earlier payments to a scammer never become "usual"', () => {
+  const h = [...history, { payeeId: 'x', amount: 5000, at: NOW - 9 * DAY_MS }, { payeeId: 'x', amount: 5000, at: NOW - 4 * DAY_MS }];
+  const r = pay({ payeeId: 'x', amount: 5000, type: 'wire' }, { history: h });
+  eq(r.compare.payeeUsual, null); ok(!r.compare.fits); ok(r.level !== 'low');
+});
+test('2,000 random payments: every normal one goes through, every odd one is questioned or paused', () => {
+  let seed = 7; const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const n = { normal: 0, odd: 0 };
+  for (let i = 0; i < 2000; i++) {
+    const x = randomPayment(history, { random });
+    const r = pay(x.payment); n[x.kind]++;
+    ok((r.level === 'low') === (x.kind === 'normal'), `${x.what}: ${JSON.stringify(x.payment)} scored ${r.score}`);
+  }
+  ok(n.normal > 800 && n.odd > 800);
+});
+test('Phone: a random payment is filled in, reviewed, sent, and shows the comparison', () => {
+  const q = createSession({ ...DATA, scamScript: { rows: [] } }, { random: () => 0.2 });
+  q.act('randomPay'); eq(q.state.rose.screen, 'review'); eq(q.state.cases.length, 0);
+  q.act('send'); const c = activeCase(q.state); eq(c.status, 'sent'); ok(c.risk.compare.rows.length >= 3); ok(c.payment.random);
 });
 
 section('Payment flow and bank rules');

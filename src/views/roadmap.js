@@ -1,5 +1,5 @@
 // Signature feature 6: ROADMAP + "how it ships" + honest landscape.
-import { pawShield } from '../ui/mascot.js';
+import { EARS } from '../call/screens.js';
 
 export function mountRoadmap(el) {
   el.innerHTML = `
@@ -8,7 +8,7 @@ export function mountRoadmap(el) {
     <h2 id="rm-h" class="feature-title">Roadmap</h2>
 
     <div class="rm-ships">
-      ${pawShield(44)}
+      ${EARS}
       <div>
         <h3>Not another app to download</h3>
         <p>Scamdog is a safety layer that a bank builds <strong>into the app its customers already use</strong>. Rose never installs anything. Maya checks from her own bank app. The bank's fraud team sees the console. Scamdog can't stand alone, because only the bank can see a payment before it leaves and only the bank can pause it.</p>

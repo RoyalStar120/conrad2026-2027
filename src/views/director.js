@@ -1,6 +1,6 @@
 // View 4: Demo director panel.
 import { esc, clockTime } from '../ui/format.js';
-import { pawShield } from '../ui/mascot.js';
+import { EARS } from '../call/screens.js';
 import { SPEEDS, scenarioOf, stepOf } from '../store.js';
 
 export function renderDirector(s) {
@@ -12,9 +12,9 @@ export function renderDirector(s) {
   const attacks = s.data.scenarios.filter((x) => x.attack);
   return `
   <div class="brand">
-    ${pawShield(40)}
+    ${EARS}
     <div>
-      <p class="brand-name">Scamdog</p>
+      <p class="brand-name">scamdog</p>
       <p class="brand-tag">Barks before scammers bite your savings.</p>
     </div>
   </div>
